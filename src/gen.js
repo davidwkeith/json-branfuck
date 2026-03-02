@@ -177,9 +177,9 @@ class BFCompiler {
     this._emit(']');
   }
 
-  // Output clean BF
+  // Output clean BF (one emit per line for diffability)
   output() {
-    return this.code.join('').replace(/[^><+\-.,\[\]]/g, '');
+    return this.code.map(s => s.replace(/[^><+\-.,\[\]]/g, '')).filter(Boolean).join('\n');
   }
 }
 
